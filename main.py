@@ -34,18 +34,12 @@ def extract_number_from_image(file_storage):
     if max(w, h) < 1200:
         image = image.resize((w * 2, h * 2))
 
-    img_np = np.array(image)
-    results = reader.readtext(img_np, detail=0, allowlist="0123456789.,")
-  candidates = []
-  for text in results:
-    cleaned = text.replace(",", "").strip()
-    matches = re.findall(r"\d+(?:\.\d+)?", cleaned)
-    for m in matches:
-      candidates.append(m)
-
-  if not candidates:
-    return ""
-
+img_np = np.array(image)
+        results = reader.readtext(img_np, detail=0, allowlist="0123456789.,")
+        candidates = []
+        for text in results:
+            cleaned = text.replace(",", "").strip()
+            matches = re.findall(r"\d+(?:\.\d+)?", cleaned)
   candidates.sort(key=lambda x: (len(x.replace(".", "")), "." in x), reverse=True)
   return candidates[0]
 
